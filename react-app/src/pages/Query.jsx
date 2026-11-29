@@ -71,7 +71,7 @@ export default function Query() {
             }
           }
 
-          console.log("⚠️ No enrichment for item:", item);
+          console.log("No enrichment for item:", item);
           return item;
         })
       );

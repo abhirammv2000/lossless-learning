@@ -1,14 +1,13 @@
 # lossless-learning
 
-A scalable, serverless platform curating the highest-quality Machine Learning educational resources from across the internet. Built with a full suite of GCP services, serverless architecture, and AI-driven content enrichment, designed for production-grade scale.
+A library of machine learning learning resources: books, YouTube videos, GitHub repositories and articles for over 150 topics in ML math, programming and theory. It runs on GCP as a set of serverless services.
 
-## Why use Lossless-Learning?
+## What it does
 
-* Curated resources for over 150 topics across ML mathematics, programming, and theory
-* Unified discovery of Books, YouTube videos, GitHub repositories, and articles
-* Finetuned topic summaries using custom Vertex AI RAG agent (Gemini 2.0 Flash)
-* AI-generated audio summaries available for every YouTube video
-* Full user personalization system with login, favorites, and top-liked resources
+* Lists resources by topic, domain and resource type
+* Shows a short summary for each topic, written by Gemini 2.0 Flash on Vertex AI
+* Plays an audio summary for each YouTube video
+* Lets signed-in users like resources and come back to them
 
 Visit the live app:
 https://lossless-learning-react-frontend-kbhge3in6a-uc.a.run.app/
@@ -28,7 +27,7 @@ https://lossless-learning-react-frontend-kbhge3in6a-uc.a.run.app/
   * GitHub repositories via GitHub Search API
 * **YouTube Transcripts:** Extract full transcripts per video (run locally via `scripts/fetching_youtube_videos/fetching_transcripts.py`; no hosted transcript API was available)
 * **Topic Summarization:**
-  * Custom Vertex AI Gemini 2.0 Flash RAG agent generates concise, LaTeX-formatted summaries
+  * Gemini 2.0 Flash on Vertex AI writes a short summary per topic, with math in LaTeX
 * **Audio Summaries:**
   * Text-to-speech generation of YouTube video summaries to MP3 stored in GCS
 
@@ -37,7 +36,7 @@ https://lossless-learning-react-frontend-kbhge3in6a-uc.a.run.app/
 * **Firestore:**
   * Resource metadata stored with deduplication (hashing URLs)
 * **CloudSQL (PostgreSQL):**
-  * Secure user management, session handling, and resource likes tracking
+  * Users, sessions and resource likes
 
 ### 3. Backend Microservices (FastAPI)
 
@@ -54,24 +53,18 @@ Each FastAPI app is a separately deployed Cloud Run service, Dockerized individu
 ### 4. Frontend
 
 * Built in **React.js**, deployed to **Cloud Run**
-* Features:
-  * Topic browsing and resource discovery
-  * Autocomplete search suggestions
-  * Full-text RAG-powered search across resources
-  * Watch YouTube directly in-webapp
-  * Favorite and revisit resources anytime
-  * Play AI-generated audio summaries in-browser
+* Topic browsing, search autocomplete, question answering over the resources through Vertex AI Search, embedded YouTube playback, likes and in-browser audio summaries
 
 ## GCP Services Used
 
 * **Cloud Storage:** Resource files, transcripts, and audio summaries
 * **Cloud Functions:** Serverless data fetching and processing (6 functions)
-* **Firestore:** Scalable NoSQL database for resource metadata
+* **Firestore:** Resource metadata
 * **CloudSQL (PostgreSQL):** User sessions and likes tracking
 * **Cloud Run:** Hosting containerized backend APIs and frontend app
-* **Vertex AI:** Custom RAG agent for summarization and search QA
-* **Secret Manager:** Secure storage of API keys and credentials
-* **Terraform:** Infrastructure-as-code for full GCP stack deployment
+* **Vertex AI:** Gemini for the topic summaries and Vertex AI Search for question answering
+* **Secret Manager:** API keys and credentials
+* **Terraform:** The GCP resources, in `infrastructure/`
 * **Cloud Build + Artifact Registry:** CI/CD pipelines for building and storing images
 
 ## Cloud Functions Breakdown
@@ -89,13 +82,7 @@ Each FastAPI app is a separately deployed Cloud Run service, Dockerized individu
 
 ## Deployment
 
-* **Infrastructure Provisioning:** Fully automated using Terraform
-* **Containerization:** All APIs and frontend containerized via Docker
-* **Deployment Pipelines:** Built and pushed using Cloud Build and deployed to Cloud Run
-* **Credential Management:** Secrets stored and accessed securely through Secret Manager
-
----
-
-Lossless-Learning is designed as a production-grade, serverless ML education platform, seamlessly blending data engineering, AI enrichment, and full-stack development into a single scalable system.
-
-Built for real-world scale. Built for learners who demand the best.
+* **Infrastructure:** Terraform
+* **Containers:** Each API and the frontend has its own Dockerfile
+* **Builds:** Cloud Build pushes the images to Artifact Registry, and they run on Cloud Run
+* **Credentials:** Secret Manager

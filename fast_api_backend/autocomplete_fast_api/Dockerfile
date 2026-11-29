@@ -10,5 +10,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 #copy source code
 COPY . .
 
-#nothing else needed – the base image will run the app with Gunicorn + Uvicorn
+# nothing else needed, the base image runs the app with Gunicorn and Uvicorn
 # using Gunicorn + Uvicorn on port 80 by default
