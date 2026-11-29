@@ -9,8 +9,7 @@ A library of machine learning learning resources: books, YouTube videos, GitHub 
 * Plays an audio summary for each YouTube video
 * Lets signed-in users like resources and come back to them
 
-Visit the live app:
-https://lossless-learning-react-frontend-kbhge3in6a-uc.a.run.app/
+The app was hosted on Cloud Run. That deployment is no longer running, so there is no live link.
 
 ## Architecture Overview
 
